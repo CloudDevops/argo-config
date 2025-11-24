@@ -4,7 +4,7 @@
 
 ### 1. GitHub Repository Setup
 Two separate repositories following GitOps best practices:
-- **ArgoCD Configuration**: `https://github.com/CloudDevops/practice-argo`
+- **ArgoCD Configuration**: `https://github.com/CloudDevops/argo-config`
   - Contains ArgoCD Application definitions
   - Infrastructure components (ingress controller, etc.)
 - **Application Manifests**: `https://github.com/CloudDevops/hello-world-app`
@@ -30,7 +30,7 @@ Repository: `https://github.com/CloudDevops/hello-world-app`
 #### ArgoCD Application
 - **Name**: `hello-world`
 - **Namespace**: `argocd`
-- **Definition**: `practice-argo/argocd-apps/hello-world-app.yaml`
+- **Definition**: `argo-config/argocd-apps/hello-world-app.yaml`
 - **Source**: GitHub repo `https://github.com/CloudDevops/hello-world-app.git`
 - **Target Revision**: `main`
 - **Destination**: `default` namespace
@@ -47,7 +47,7 @@ Repository: `https://github.com/CloudDevops/hello-world-app`
 ## Key Files
 
 ```
-practice-argo/ (ArgoCD Configuration Repo)
+argo-config/ (ArgoCD Configuration Repo)
 ├── argocd-apps/
 │   └── hello-world-app.yaml     # ArgoCD Application definition
 ├── nginx-ingress-deploy.yaml    # NGINX ingress controller manifest
@@ -122,8 +122,8 @@ curl http://hello-world.local
 
 ### Adding New Applications
 1. Create a new application repository with Kubernetes manifests
-2. Create ArgoCD Application definition in `practice-argo/argocd-apps/`
-3. Commit and push to `practice-argo` repository
+2. Create ArgoCD Application definition in `argo-config/argocd-apps/`
+3. Commit and push to `argo-config` repository
 4. Apply the Application: `kubectl apply -f argocd-apps/<app-name>.yaml`
 
 ## Key Learnings
@@ -136,7 +136,7 @@ curl http://hello-world.local
 
 ## Repository Structure
 
-### practice-argo (Configuration Repository)
+### argo-config (Configuration Repository)
 Contains ArgoCD configuration and infrastructure components:
 - ArgoCD Application definitions (argocd-apps/)
 - Infrastructure manifests (ingress controller, etc.)

@@ -5,7 +5,7 @@ This repository contains ArgoCD Application definitions that manage Kubernetes a
 ## Repository Structure
 
 ```
-practice-argo/
+argo-config/
 ├── argocd-apps/              # ArgoCD Application definitions
 │   └── hello-world-app.yaml  # Hello World application
 ├── hello-ingress.yaml        # Example hello app (standalone)
